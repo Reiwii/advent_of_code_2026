@@ -4,32 +4,19 @@ fn main(){
         Err(err) => panic!("{err} wrong path"),
         Ok(text) => text
     };
-    let mut map:HashMap<&str,i32> = HashMap::new();
-    for word in f.split("\n"){
-        let val = map.entry(word).or_default();
+
+    let mut map:HashMap<i32,i32> = HashMap::new();
+    for id in f.lines(){
+        let val = map.entry(id.parse().expect("not valid id")).or_default();
         *val +=1 
     }
-    let mut result: [&str;3] = ["" ;3];
-    for (k,v) in map.iter(){
-        let score1 = map.get(result[0]).unwrap();
-        let score2 = map.get(result[1]).unwrap();
-        let score3 = map.get(result[2]).unwrap();
-        if v > score1{
-            result[2] = result[1];
-            result[1] = result[0];
-            result[0] = k;
-        } else if v > score2{
-            result[2] = result[1];
-            result[1] = k
-        } else if v > score3{
-            result[2] = k;
-        }
-    }
-    println!("{:?}",result);
+    let mut flattened: Vec<(i32,i32)> = map.into_iter().collect();
+    flattened.sort_by_key(|(_,b)| *b);
+    let max_3: i32 = flattened.iter().rev().take(3).map(|(a,_)| a).product();
+    let min_3: i32 = flattened.iter().take(3).map(|(a,_)| a).product();
+    println!("max is {max_3}");
+    println!("min is {min_3}");
 
-    let num1: i32 = result[0].trim().parse().unwrap();
-    let num2: i32 = result[1].trim().parse().unwrap();
-    let num3: i32 = result[2].trim().parse().unwrap();
-    println!("{}",num1*num2*num3);
+    
 }
 
