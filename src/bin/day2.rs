@@ -1,4 +1,4 @@
-use std::{ collections::HashMap, fs, str::Chars};
+use std::{ collections::HashMap, fs};
 
 fn get_char_value(c:char ) -> u8{
     match c {
